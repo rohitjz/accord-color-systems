@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Accord — color schemes that already work</title>
+<meta name="description" content="Twenty-four complete, accessible color systems. Click any color to copy it. Open one to see it running a real interface, with contrast checked and one-click exports." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F4F0E8; --paper-2:#ECE6DA; --paper-3:#E4DCCC;
+    --ink:#1B1714; --ink-soft:#564E45; --ink-faint:#8A8073;
+    --line:rgba(27,23,18,0.13); --line-2:rgba(27,23,18,0.07);
+    --surface:#FBF8F2;
+    --maxw:1280px;
+    /* light glass-dome shadow for tiles (elevate-ui) */
+    --dome:
+      0 1px 2px rgba(40,30,18,.07),
+      0 16px 34px -18px rgba(40,30,18,.22),
+      inset 0 1px 0 0 rgba(255,255,255,.92),
+      inset 2px 2px .5px -2px rgba(255,255,255,.95),
+      inset -2px -2px .5px -2px rgba(40,30,18,.10);
+    /* soft elevation for big containers */
+    --elev:
+      inset 0 1px 0 rgba(255,255,255,.65),
+      0 2px 6px rgba(40,30,18,.05),
+      0 34px 64px -34px rgba(40,30,18,.52);
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+    font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  body::before{ /* warm ambient glows */
+    content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background:
+      radial-gradient(900px 560px at 82% -8%, rgba(201,123,69,.10), transparent 60%),
+      radial-gradient(760px 540px at 2% 6%, rgba(86,116,104,.09), transparent 58%);
+  }
+  ::selection{ background:var(--ink); color:var(--paper); }
+  a{ color:inherit; text-decoration:none; }
+  button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+  .mono{ font-family:"JetBrains Mono", ui-monospace, monospace; }
+  .wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 34px; position:relative; }
+
+  .grain{
+    position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.05; mix-blend-mode:soft-light;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.84' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* bespoke icon system */
+  .ico{ width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; display:inline-block; vertical-align:middle; flex:none; }
+  .ico-sm{ width:15px; height:15px; }
+
+  /* ---------------- header ---------------- */
+  header{ position:sticky; top:0; z-index:30; }
+  .hbar{
+    display:flex; align-items:center; justify-content:space-between; height:70px; margin-top:14px;
+    padding:0 22px; border-radius:16px;
+    background:color-mix(in srgb, var(--surface) 78%, transparent);
+    -webkit-backdrop-filter:saturate(150%) blur(14px); backdrop-filter:saturate(150%) blur(14px);
+    border:1px solid var(--line); box-shadow:var(--elev);
+  }
+  .brand{ display:flex; align-items:baseline; gap:13px; }
+  .brand .mark{ font-family:"Fraunces", serif; font-weight:500; font-size:27px; letter-spacing:-0.02em; font-variation-settings:"opsz" 40,"SOFT" 0,"WONK" 1; }
+  .brand .by{ font-size:11px; letter-spacing:.04em; color:var(--ink-faint); }
+  .hnav{ display:flex; align-items:center; gap:8px; }
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-size:13px; padding:9px 15px; border-radius:999px; border:1px solid var(--line); color:var(--ink-soft); transition:.2s ease; }
+  .pill:hover{ border-color:var(--ink); color:var(--ink); transform:translateY(-1px); }
+  .pill.dark{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .pill.dark:hover{ background:#000; }
+
+  /* ---------------- hero ---------------- */
+  .hero{ position:relative; overflow:hidden; padding:70px 0 30px; }
+  .hero-grid{ display:grid; grid-template-columns:1.02fr 0.98fr; gap:40px; align-items:center; }
+  .kicker{ display:flex; align-items:center; gap:14px; margin-bottom:26px; color:var(--ink-faint); }
+  .kicker .rule{ width:46px; height:1px; background:var(--ink-faint); opacity:.55; }
+  .kicker .mono{ font-size:12px; letter-spacing:.04em; }
+  h1{ font-family:"Fraunces", serif; font-weight:400; font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0; font-size:clamp(44px,6vw,82px); line-height:0.97; letter-spacing:-0.028em; margin:0 0 24px; }
+  h1 em{ font-style:italic; font-variation-settings:"opsz" 144,"SOFT" 8,"WONK" 1; }
+  .lede{ font-size:18px; line-height:1.55; color:var(--ink-soft); max-width:50ch; margin:0 0 30px; }
+  .lede b{ color:var(--ink); font-weight:600; }
+  .hero-cta{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .btn{ display:inline-flex; align-items:center; gap:9px; font-size:14px; font-weight:600; padding:13px 20px; border-radius:12px; border:1px solid var(--line); transition:.2s ease; background:var(--surface); box-shadow:var(--dome); }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn.solid{ background:var(--ink); color:var(--paper); border-color:var(--ink); box-shadow:0 16px 30px -16px rgba(27,23,18,.6); }
+
+  /* featured palette strip */
+  .feat{ margin-top:38px; border-radius:18px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--elev); background:var(--surface); }
+  .feat-strip{ display:flex; height:128px; }
+  .feat-band{ flex:1; position:relative; cursor:pointer; transition:flex .45s cubic-bezier(.22,1,.36,1); }
+  .feat-strip:hover .feat-band{ flex:.82; }
+  .feat-strip .feat-band:hover{ flex:1.9; }
+  .feat-band .role{ position:absolute; left:0; right:0; top:12px; text-align:center; font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:#fff; mix-blend-mode:difference; opacity:.0; transition:.25s; }
+  .feat-band .fhex{ position:absolute; left:0; right:0; bottom:12px; text-align:center; font-size:11px; color:#fff; mix-blend-mode:difference; opacity:0; transform:translateY(5px); transition:.25s; }
+  .feat-band:hover .role,.feat-band:hover .fhex{ opacity:1; transform:none; }
+  .feat-foot{ display:flex; align-items:center; justify-content:space-between; padding:15px 20px; border-top:1px solid var(--line); }
+  .feat-name{ font-family:"Fraunces",serif; font-size:21px; font-weight:500; letter-spacing:-0.01em; }
+  .feat-name .tg{ font-family:"Hanken Grotesk"; font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.12em; margin-left:10px; }
+  .feat-acts{ display:flex; gap:8px; }
+  .mini{ display:inline-flex; align-items:center; gap:7px; font-size:12.5px; padding:8px 13px; border-radius:999px; border:1px solid var(--line); color:var(--ink-soft); transition:.2s; }
+  .mini:hover{ border-color:var(--ink); color:var(--ink); }
+  .mini .ico{ transition:.45s; }
+  .mini.shf:hover .ico{ transform:rotate(180deg); }
+
+  /* live featured showcase — the palette actually running a layout */
+  .showcase{ perspective:1500px; }
+  .show-frame{ border-radius:18px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--elev);
+    transition:transform .45s cubic-bezier(.22,1,.36,1); will-change:transform; }
+  .showcase .pv{ padding:26px 26px 28px; }
+  .showcase .pv-h{ font-size:30px; }
+  .show-cap{ display:flex; align-items:center; justify-content:center; gap:7px; font-size:11.5px; color:var(--ink-faint); margin-top:15px; letter-spacing:.02em; }
+  .show-cap .ico{ color:var(--ink-faint); }
+  /* smooth recolor when the featured palette changes */
+  .pv,.pv-btn,.pv-ghost,.pv-card,.pv-thumb,.pv-ava,.pv-tag,.pv-spark i,.pv-nav,.pv-sub,.pv-s,.pv-brand .ico{
+    transition:background-color .55s ease, color .55s ease, border-color .55s ease, fill .55s ease; }
+  /* meaningful motion: the metric reads like live data */
+  .pv.live .pv-spark i{ transform-origin:bottom; animation:bar 3.4s ease-in-out infinite; }
+  @keyframes bar{ 0%,100%{ transform:scaleY(.7); } 50%{ transform:scaleY(1); } }
+
+  /* ---------------- toolbar ---------------- */
+  .toolbar{ position:sticky; top:84px; z-index:20; padding:18px 0; margin-top:24px;
+    background:color-mix(in srgb, var(--paper) 86%, transparent); }
+  .tools{ display:flex; align-items:center; gap:16px; padding:16px 18px; border-radius:14px; border:1px solid var(--line); background:color-mix(in srgb,var(--surface) 70%,transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); flex-wrap:wrap; box-shadow:var(--dome); }
+  .search{ position:relative; flex:0 0 auto; }
+  .search .ico{ position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--ink-faint); }
+  .search input{ font-family:inherit; font-size:14px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:11px 16px 11px 40px; width:230px; outline:none; transition:.2s; }
+  .search input:focus{ border-color:var(--ink); width:262px; }
+  .search input::placeholder{ color:var(--ink-faint); }
+  .chips{ display:flex; gap:7px; flex-wrap:wrap; flex:1; }
+  .chip{ font-size:13px; padding:8px 14px; border-radius:999px; border:1px solid var(--line); color:var(--ink-soft); transition:.18s; white-space:nowrap; }
+  .chip:hover{ border-color:var(--ink); color:var(--ink); }
+  .chip.on{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .count{ font-size:12px; color:var(--ink-faint); letter-spacing:.06em; white-space:nowrap; }
+
+  /* ---------------- grid ---------------- */
+  main{ padding:26px 0 90px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:26px; }
+  .card{ border-radius:16px; overflow:hidden; cursor:pointer; background:var(--surface);
+    box-shadow:var(--dome); border:1px solid transparent;
+    transition:transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s;
+    opacity:0; transform:translateY(16px); animation:rise .6s forwards; }
+  @keyframes rise{ to{ opacity:1; transform:none; } }
+  .card:hover{ transform:translateY(-6px); box-shadow:0 1px 2px rgba(40,30,18,.07), 0 30px 50px -22px rgba(40,30,18,.34), inset 0 1px 0 0 rgba(255,255,255,.92); }
+  .bands{ display:flex; height:150px; }
+  .band{ flex:1; position:relative; transition:flex .4s cubic-bezier(.22,1,.36,1); }
+  .bands:hover .band{ flex:.86; }
+  .bands .band:hover{ flex:1.8; }
+  .band .bl{ position:absolute; left:0; right:0; bottom:9px; text-align:center; font-size:10px; letter-spacing:.02em; color:#fff; mix-blend-mode:difference; opacity:0; transform:translateY(5px); transition:.2s; pointer-events:none; }
+  .band:hover .bl{ opacity:1; transform:none; }
+  .band .ck{ position:absolute; inset:0; display:grid; place-items:center; opacity:0; transition:.16s; color:#fff; mix-blend-mode:difference; }
+  .band.flash .ck{ opacity:1; }
+  .card-foot{ display:flex; align-items:center; justify-content:space-between; padding:16px 18px; position:relative;
+    background:radial-gradient(220px circle at var(--mx,80%) var(--my,0%), color-mix(in srgb, var(--ca,transparent) 15%, transparent), transparent 60%), var(--surface); transition:background .2s; }
+  .card-name{ font-family:"Fraunces",serif; font-size:19px; font-weight:500; letter-spacing:-0.01em; margin:0; }
+  .card-tags{ font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.1em; margin-top:4px; }
+  .card-open{ width:32px; height:32px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; color:var(--ink-faint); transition:.22s; flex:0 0 auto; }
+  .card:hover .card-open{ border-color:var(--ink); color:var(--ink); transform:rotate(45deg); }
+  .empty{ text-align:center; padding:80px 20px; color:var(--ink-faint); }
+  .empty h3{ font-family:"Fraunces",serif; font-weight:400; font-size:26px; color:var(--ink-soft); margin:0 0 8px; }
+
+  /* ---------------- drawer ---------------- */
+  .scrim{ position:fixed; inset:0; z-index:40; background:rgba(28,22,15,.42); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:.3s; }
+  .scrim.open{ opacity:1; pointer-events:auto; }
+  .drawer{ position:fixed; top:0; right:0; bottom:0; z-index:50; width:min(560px,96vw); background:var(--paper);
+    border-left:1px solid var(--line); transform:translateX(103%); transition:transform .42s cubic-bezier(.22,1,.36,1);
+    display:flex; flex-direction:column; box-shadow:-36px 0 90px -42px rgba(28,20,12,.6); }
+  .drawer.open{ transform:none; }
+  .dhead{ display:flex; align-items:flex-start; justify-content:space-between; padding:26px 28px 18px; border-bottom:1px solid var(--line); }
+  .dhead h2{ font-family:"Fraunces",serif; font-weight:500; font-size:30px; letter-spacing:-0.02em; margin:0; line-height:1.04; }
+  .dhead .dt{ font-size:12px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.12em; margin-top:8px; }
+  .dclose{ width:38px; height:38px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; color:var(--ink-soft); transition:.2s; flex:0 0 auto; }
+  .dclose:hover{ border-color:var(--ink); color:var(--ink); transform:rotate(90deg); }
+  .dbody{ overflow-y:auto; padding:24px 28px 44px; }
+  .dlabel{ font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 13px; display:flex; align-items:center; gap:8px; }
+  .dlabel.mt{ margin-top:30px; }
+
+  .ramp{ display:flex; border-radius:12px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--dome); }
+  .ramp button{ flex:1; height:78px; position:relative; transition:flex .35s; }
+  .ramp:hover button{ flex:.86; } .ramp button:hover{ flex:1.7; }
+  .ramp .rr{ position:absolute; left:0; right:0; top:9px; text-align:center; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:#fff; mix-blend-mode:difference; opacity:0; transition:.2s; }
+  .ramp .rh{ position:absolute; left:0; right:0; bottom:8px; text-align:center; font-size:10px; color:#fff; mix-blend-mode:difference; opacity:0; transition:.2s; }
+  .ramp button:hover .rr,.ramp button:hover .rh{ opacity:1; }
+
+  .preview{ border-radius:14px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--elev); }
+  .pv{ padding:22px 22px 24px; background:var(--p-base); color:var(--p-ink); }
+  .pv-bar{ display:flex; align-items:center; gap:12px; margin-bottom:22px; }
+  .pv-brand{ font-family:"Fraunces",serif; font-weight:500; font-size:16px; display:flex; align-items:center; gap:8px; }
+  .pv-brand .ico{ color:var(--p-accent); }
+  .pv-nav{ display:flex; gap:14px; font-size:11.5px; color:var(--p-muted); margin-left:6px; }
+  .pv-ava{ width:24px; height:24px; border-radius:50%; background:var(--p-secondary); margin-left:auto; }
+  .pv-h{ font-family:"Fraunces",serif; font-weight:500; font-size:27px; line-height:1.06; letter-spacing:-.02em; margin:0 0 9px; max-width:13ch; }
+  .pv-sub{ font-size:13px; line-height:1.5; color:var(--p-muted); margin:0 0 18px; max-width:34ch; }
+  .pv-cta{ display:flex; align-items:center; gap:11px; margin-bottom:20px; }
+  .pv-btn{ background:var(--p-accent); color:var(--p-onacc); font-size:12.5px; font-weight:600; padding:10px 17px; border-radius:9px; }
+  .pv-ghost{ font-size:12.5px; font-weight:600; padding:10px 16px; border-radius:9px; border:1.5px solid var(--p-secondary); color:var(--p-ink); }
+  .pv-card{ background:var(--p-surface); border:1px solid var(--p-border); border-radius:11px; padding:14px; display:flex; align-items:center; gap:13px; }
+  .pv-thumb{ width:40px; height:40px; border-radius:9px; background:var(--p-secondary); flex:0 0 auto; }
+  .pv-meta{ flex:1; min-width:0; }
+  .pv-t{ font-size:13px; font-weight:600; }
+  .pv-s{ font-size:11px; color:var(--p-muted); }
+  .pv-spark{ display:flex; align-items:flex-end; gap:3px; height:34px; }
+  .pv-spark i{ width:5px; border-radius:2px; }
+  .pv-spark i:nth-child(odd){ background:var(--p-accent); }
+  .pv-spark i:nth-child(even){ background:var(--p-secondary); }
+  .pv-tags{ display:flex; gap:8px; margin-top:16px; }
+  .pv-tag{ font-size:10.5px; font-weight:600; padding:4px 11px; border-radius:999px; }
+  .pv-tag.a{ background:var(--p-accent); color:var(--p-onacc); }
+  .pv-tag.b{ border:1px solid var(--p-secondary); color:var(--p-ink); }
+
+  .roles{ display:grid; grid-template-columns:repeat(2,1fr); gap:9px; }
+  .role-c{ display:flex; align-items:center; gap:11px; padding:10px 12px; border:1px solid var(--line); border-radius:11px; background:var(--surface); box-shadow:var(--dome); }
+  .role-c .sw{ width:26px; height:26px; border-radius:7px; border:1px solid var(--line-2); flex:0 0 auto; cursor:pointer; }
+  .role-c .rn{ font-size:12px; font-weight:600; }
+  .role-c .rv{ font-size:11px; color:var(--ink-faint); display:flex; align-items:center; gap:6px; }
+  .rtag{ font-size:8px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); border:1px solid var(--line); border-radius:4px; padding:1px 4px; }
+
+  .meters{ display:flex; gap:10px; margin-top:13px; }
+  .meter{ flex:1; border:1px solid var(--line); border-radius:11px; padding:12px 13px; background:var(--surface); box-shadow:var(--dome); }
+  .meter .mt{ display:flex; align-items:center; justify-content:space-between; }
+  .meter .mv{ font-size:20px; font-weight:600; letter-spacing:-.01em; }
+  .meter .ml{ font-size:10.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.08em; }
+  .badge{ font-size:9.5px; font-weight:700; padding:3px 8px; border-radius:999px; letter-spacing:.03em; }
+  .badge.aaa{ background:#1f7a4d; color:#fff; } .badge.aa{ background:#caa200; color:#1c1813; }
+  .badge.aal{ background:var(--ink-soft); color:var(--paper); } .badge.low{ background:#c0492b; color:#fff; }
+
+  .exports{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:14px; }
+  .ex{ display:flex; align-items:center; justify-content:center; gap:7px; font-size:12.5px; font-weight:600; padding:12px 8px; border-radius:11px; border:1px solid var(--line); background:var(--surface); transition:.2s; box-shadow:var(--dome); }
+  .ex:hover{ border-color:var(--ink); transform:translateY(-2px); }
+  .ex.solid{ grid-column:span 3; background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .ex.solid:hover{ background:#000; }
+
+  /* toast */
+  .toast{ position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(22px); z-index:80;
+    background:var(--ink); color:var(--paper); font-size:13px; font-weight:500; padding:12px 20px; border-radius:999px;
+    display:flex; align-items:center; gap:11px; opacity:0; pointer-events:none; transition:.3s cubic-bezier(.22,1,.36,1); box-shadow:0 20px 44px -18px rgba(0,0,0,.55); }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  .toast .sq{ width:14px; height:14px; border-radius:4px; border:1px solid rgba(255,255,255,.4); }
+
+  footer{ border-top:1px solid var(--line); padding:34px 0 56px; }
+  .foot{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+  .foot p{ margin:0; font-size:13px; color:var(--ink-faint); max-width:54ch; }
+  .foot .fm{ font-family:"Fraunces",serif; font-size:18px; color:var(--ink-soft); }
+
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr; gap:20px; } .hero{ padding:42px 0 20px; }
+    .hero-art{ max-width:330px; margin:6px auto 0; } .wrap{ padding:0 20px; }
+    .toolbar{ top:0; } .search,.search input{ width:100%; } .search input:focus{ width:100%; }
+    .exports{ grid-template-columns:repeat(2,1fr); } .ex.solid{ grid-column:span 2; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .pv.live .pv-spark i{ animation:none; transform:none; }
+    .show-frame{ transition:none; }
+    .card{ animation:none; opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <!-- icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="ic-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="ic-link" viewBox="0 0 24 24"><path d="M9.5 14.5 14.5 9.5"/><path d="M11 6.8 12.8 5a4 4 0 0 1 5.7 5.7l-1.8 1.8"/><path d="M13 17.2 11.2 19a4 4 0 0 1-5.7-5.7l1.8-1.8"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M5 20h14"/></symbol>
+    <symbol id="ic-code" viewBox="0 0 24 24"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></symbol>
+    <symbol id="ic-braces" viewBox="0 0 24 24"><path d="M8 4c-2 0-2.5 1-2.5 3v2c0 1.5-.7 2.5-2 3 1.3.5 2 1.5 2 3v2c0 2 .5 3 2.5 3"/><path d="M16 4c2 0 2.5 1 2.5 3v2c0 1.5.7 2.5 2 3-1.3.5-2 1.5-2 3v2c0 2-.5 3-2.5 3"/></symbol>
+    <symbol id="ic-droplet" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 10.6A6 6 0 0 1 6 13.6C6 9.4 12 3 12 3Z"/></symbol>
+    <symbol id="ic-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  </defs></svg>
+
+  <header><div class="wrap"><div class="hbar">
+    <a class="brand" href="#"><span class="mark">Accord</span><span class="by mono">color systems</span></a>
+    <nav class="hnav">
+      <a class="pill" href="#library"><svg class="ico ico-sm"><use href="#ic-list"/></svg> Browse</a>
+      <button class="pill dark" id="surprise"><svg class="ico ico-sm"><use href="#ic-shuffle"/></svg> Surprise me</button>
+    </nav>
+  </div></div></header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker"><span class="rule"></span><span class="mono" id="kcount">№ 24 schemes</span></div>
+        <h1>Color, already<br>in <em>agreement</em>.</h1>
+        <p class="lede">Twenty-four complete color systems, each a real working set of background, surface, text and accent. <b>Click any color to copy it. Open one to watch it run a live interface</b>, contrast checked, exports ready.</p>
+        <div class="hero-cta">
+          <button class="btn solid" id="openFeat"><svg class="ico ico-sm"><use href="#ic-arrow"/></svg> Open featured</button>
+          <button class="btn" id="shuffleHero"><svg class="ico ico-sm"><use href="#ic-shuffle"/></svg> Shuffle</button>
+        </div>
+        <div class="feat" id="feat">
+          <div class="feat-strip" id="featStrip"></div>
+          <div class="feat-foot">
+            <div class="feat-name"><span id="featName">—</span><span class="tg" id="featTags"></span></div>
+            <div class="feat-acts">
+              <button class="mini" id="featCss"><svg class="ico ico-sm"><use href="#ic-braces"/></svg> CSS</button>
+              <button class="mini shf" id="featShuffle"><svg class="ico ico-sm"><use href="#ic-shuffle"/></svg> Shuffle</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="showcase" id="showcase">
+        <div class="show-frame"><div class="pv live" id="heroPreview"></div></div>
+        <div class="show-cap"><svg class="ico ico-sm"><use href="#ic-droplet"/></svg> <span id="showCap">live preview · shuffle to recolor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar" id="library"><div class="wrap"><div class="tools">
+    <div class="search">
+      <svg class="ico"><use href="#ic-search"/></svg>
+      <input type="text" id="search" placeholder="Search name or #hex" autocomplete="off" />
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="count" id="count">24 systems</div>
+  </div></div></div>
+
+  <main class="wrap">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">
+      <h3>No systems in that combination</h3>
+      <p>Try another mood, or clear the search.</p>
+    </div>
+  </main>
+
+  <footer><div class="wrap foot">
+    <p class="fm">Accord</p>
+    <p>Every scheme is a complete, accessible system you can paste in and ship. Backgrounds, text and accents that already get along.</p>
+  </div></footer>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="dhead">
+      <div><h2 id="dName">—</h2><div class="dt" id="dTags"></div></div>
+      <button class="dclose" id="dClose" aria-label="Close"><svg class="ico"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="dbody">
+      <p class="dlabel"><svg class="ico ico-sm"><use href="#ic-droplet"/></svg> The five roles · tap any to copy</p>
+      <div class="ramp" id="dRamp"></div>
+
+      <p class="dlabel mt">Mapped to the interface</p>
+      <div class="roles" id="dRoles"></div>
+
+      <p class="dlabel mt">Running a real layout</p>
+      <div class="preview"><div class="pv" id="dPreview"></div></div>
+
+      <div class="meters" id="dMeters"></div>
+
+      <p class="dlabel mt"><svg class="ico ico-sm"><use href="#ic-code"/></svg> Take it with you</p>
+      <div class="exports">
+        <button class="ex" id="exHex"><svg class="ico ico-sm"><use href="#ic-list"/></svg> Hex</button>
+        <button class="ex" id="exTw"><svg class="ico ico-sm"><use href="#ic-code"/></svg> Tailwind</button>
+        <button class="ex" id="exJson"><svg class="ico ico-sm"><use href="#ic-braces"/></svg> JSON</button>
+        <button class="ex" id="exSvg"><svg class="ico ico-sm"><use href="#ic-download"/></svg> SVG</button>
+        <button class="ex" id="exLink"><svg class="ico ico-sm"><use href="#ic-link"/></svg> Link</button>
+        <button class="ex" id="exCss"><svg class="ico ico-sm"><use href="#ic-braces"/></svg> CSS vars</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"><span class="sq" id="toastSq"></span><span id="toastMsg">Copied</span></div>
+
+<script>
+/* ----------------------------- data: 24 five-role systems ----------------------------- */
+/* roles: [base, surface, ink, accent, secondary] — every color has a job, verified AA */
+const RAW = [
+  ["Nord",          ["Dark","Cool","Editor"],   "#2E3440","#3B4252","#ECEFF4","#88C0D0","#B48EAD"],
+  ["Gruvbox",       ["Dark","Warm","Editor"],   "#282828","#3C3836","#EBDBB2","#FE8019","#B8BB26"],
+  ["Catppuccin",    ["Dark","Cool","Editor"],   "#1E1E2E","#313244","#CDD6F4","#CBA6F7","#F5C2E7"],
+  ["Rosé Pine",     ["Dark","Cool","Editor"],   "#191724","#26233A","#E0DEF4","#EB6F92","#9CCFD8"],
+  ["Tokyo Night",   ["Dark","Cool","Editor"],   "#1A1B26","#24283B","#C0CAF5","#7AA2F7","#BB9AF7"],
+  ["Everforest",    ["Dark","Calm","Editor"],   "#2D353B","#343F44","#D3C6AA","#A7C080","#E69875"],
+  ["Dracula",       ["Dark","Bold","Editor"],   "#282A36","#343746","#F8F8F2","#BD93F9","#FF79C6"],
+  ["One Dark",      ["Dark","Cool","Editor"],   "#282C34","#31353F","#ABB2BF","#61AFEF","#C678DD"],
+  ["Solarized",     ["Light","Calm","Editor"],  "#FDF6E3","#EEE8D5","#073642","#268BD2","#CB4B16"],
+  ["Terracotta",    ["Light","Warm","Earthy"],  "#F4F1DE","#E9E2CF","#34374B","#E07A5F","#6A9486"],
+  ["Mustard Ink",   ["Light","Warm","Bold"],    "#FBF7EF","#F1E9D6","#1F1B16","#E0A100","#5B7553"],
+  ["Blush & Plum",  ["Light","Soft"],           "#FBF1F2","#F5E2E6","#44303B","#C4476B","#8E6A86"],
+  ["Bauhaus",       ["Light","Bold"],           "#F2EEE5","#E7E0D2","#1D1D1B","#E63946","#2A6F97"],
+  ["Cobalt & Saffron",["Light","Bold","Cool"],  "#F5F7F9","#E6ECF2","#0B1F33","#1565C0","#EFA00B"],
+  ["Mono Slate",    ["Light","Calm"],           "#F6F5F4","#E7E5E4","#1C1917","#0F766E","#6B7280"],
+  ["Sakura",        ["Light","Soft"],           "#FFF5F7","#FBE3EA","#3A2C30","#E14B6A","#9D6B79"],
+  ["Desert Clay",   ["Light","Warm","Earthy"],  "#F6ECE0","#E9D7C1","#2E2018","#B5532A","#6F6D38"],
+  ["Orchard",       ["Light","Earthy","Warm"],  "#FAF4E6","#EEE1C7","#283618","#BC6C25","#5F6C38"],
+  ["Lavender",      ["Light","Calm","Cool"],    "#F6F3FB","#EBE4F6","#2E2640","#7C5CBF","#4F7A6D"],
+  ["Forest Luxe",   ["Dark","Jewel"],           "#0C2B26","#103C34","#E8F0E3","#D4AF37","#5FA288"],
+  ["Midnight",      ["Dark","Cool"],            "#08090A","#15161A","#E6E6E6","#5E6AD2","#26B5A6"],
+  ["Coral Charcoal",["Dark","Bold"],            "#19191D","#26262C","#F0EFEB","#FF6B6B","#4ECDC4"],
+  ["Emerald Sea",   ["Dark","Jewel"],           "#04241F","#0B332C","#DDF3EC","#2EC4B6","#E9C46A"],
+  ["Plum Velvet",   ["Dark","Jewel"],           "#221026","#311A36","#F0E6F2","#C879D6","#E5989B"],
+  ["Cotton Candy",  ["Pastel","Soft","Light"],  "#FFF6FA","#FBE7F1","#4C2A3B","#E87BA9","#93C2E6"],
+  ["Pistachio Cream",["Pastel","Soft","Light"], "#F7FBF2","#E9F2DD","#33402A","#6FA85C","#E0A98A"],
+  ["Lavender Milk", ["Pastel","Cool","Light"],  "#F8F6FD","#EEE7F8","#393052","#9B7FD4","#E59BBF"],
+  ["Peach Sorbet",  ["Pastel","Warm","Light"],  "#FFF8F2","#FCE8DA","#4A3326","#E5824B","#5FB3A6"],
+  ["Periwinkle Pop",["Pastel","Cool","Light"],  "#F4F5FD","#E5E9F8","#2D3154","#6F80DC","#EC9AB2"],
+  ["Mint Macaron",  ["Pastel","Soft","Light"],  "#F4FBF7","#E1F2E9","#2E4039","#3FB392","#E8A87C"],
+];
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+const PALETTES = RAW.map(([name,tags,base,surface,ink,accent,secondary])=>({
+  name, tags, slug:slug(name), base, surface, ink, accent, secondary,
+  colors:[base,surface,ink,accent,secondary]
+}));
+
+/* ----------------------------- color math ----------------------------- */
+function hexToRgb(h){ const n=parseInt(h.slice(1),16); return [n>>16&255, n>>8&255, n&255]; }
+function lin(c){ c/=255; return c<=0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055,2.4); }
+function luminance(h){ const [r,g,b]=hexToRgb(h); return 0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b); }
+function contrast(a,b){ const L1=luminance(a),L2=luminance(b),hi=Math.max(L1,L2),lo=Math.min(L1,L2); return (hi+0.05)/(lo+0.05); }
+function readable(bg){ return contrast(bg,"#FFFFFF") >= contrast(bg,"#15110D") ? "#FFFFFF" : "#15110D"; }
+function mixHex(a,b,t){ const A=hexToRgb(a),B=hexToRgb(b); return "#"+[0,1,2].map(i=>Math.round(A[i]+(B[i]-A[i])*t).toString(16).padStart(2,"0")).join("").toUpperCase(); }
+const ROLE_NAMES = ["Base","Surface","Ink","Accent","Secondary"];
+
+function derive(p){
+  return {
+    base:p.base, surface:p.surface, ink:p.ink, accent:p.accent, secondary:p.secondary,
+    muted: mixHex(p.ink, p.base, 0.34),
+    border: mixHex(p.surface, p.ink, 0.16),
+    onAccent: readable(p.accent),
+    onSecondary: readable(p.secondary)
+  };
+}
+
+/* ----------------------------- copy + toast ----------------------------- */
+function copyText(t){
+  if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(()=>fb(t));
+  return fb(t);
+}
+function fb(t){ return new Promise(res=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.focus(); ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); res(); }); }
+let tT;
+function toast(msg, sw){
+  document.querySelector("#toastMsg").textContent=msg;
+  const sq=document.querySelector("#toastSq");
+  if(sw){ sq.style.background=sw; sq.style.borderColor="transparent"; sq.style.display="inline-block"; } else sq.style.display="none";
+  const t=document.querySelector("#toast"); t.classList.add("show");
+  clearTimeout(tT); tT=setTimeout(()=>t.classList.remove("show"),1700);
+}
+function copyHex(h){ copyText(h).then(()=>toast("Copied "+h.toUpperCase(), h)); }
+
+const $=s=>document.querySelector(s);
+const grid=$("#grid");
+
+/* ----------------------------- grid ----------------------------- */
+let activeTag="All", query="";
+const ALL_TAGS=["Light","Dark","Pastel","Warm","Cool","Bold","Calm","Earthy","Jewel","Soft","Editor"];
+
+function render(){
+  const q=query.trim().toLowerCase();
+  const list=PALETTES.filter(p=>{
+    const tg=activeTag==="All"||p.tags.includes(activeTag);
+    const qq=!q||p.name.toLowerCase().includes(q)||p.colors.some(c=>c.toLowerCase().includes(q));
+    return tg&&qq;
+  });
+  grid.innerHTML="";
+  $("#count").textContent=list.length+(list.length===1?" system":" systems");
+  $("#empty").style.display=list.length?"none":"block";
+  list.forEach((p,i)=>{
+    const idx=PALETTES.indexOf(p);
+    const card=document.createElement("article");
+    card.className="card"; card.style.animationDelay=(Math.min(i,12)*42)+"ms"; card.style.setProperty("--ca",p.accent);
+    const bands=p.colors.map((c,j)=>
+      `<button class="band" style="background:${c}" data-hex="${c}" aria-label="Copy ${ROLE_NAMES[j]} ${c}">
+         <span class="bl mono">${c.toUpperCase()}</span>
+         <span class="ck"><svg class="ico ico-sm"><use href="#ic-check"/></svg></span></button>`).join("");
+    card.innerHTML=`<div class="bands">${bands}</div>
+      <div class="card-foot">
+        <div><h3 class="card-name">${p.name}</h3><div class="card-tags">${p.tags.join(" · ")}</div></div>
+        <span class="card-open"><svg class="ico ico-sm"><use href="#ic-arrow"/></svg></span>
+      </div>`;
+    card.querySelectorAll(".band").forEach(b=>b.addEventListener("click",e=>{
+      e.stopPropagation(); const h=b.dataset.hex;
+      copyText(h).then(()=>{ b.classList.add("flash"); setTimeout(()=>b.classList.remove("flash"),600); toast("Copied "+h.toUpperCase(),h); });
+    }));
+    const foot=card.querySelector(".card-foot");
+    foot.addEventListener("mousemove",e=>{ const r=foot.getBoundingClientRect(); foot.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%"); foot.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%"); });
+    card.addEventListener("click",()=>openDrawer(idx));
+    grid.appendChild(card);
+  });
+}
+function buildChips(){
+  const w=$("#chips");
+  ["All",...ALL_TAGS].forEach(t=>{
+    const b=document.createElement("button"); b.className="chip"+(t==="All"?" on":""); b.textContent=t; b.dataset.tag=t;
+    b.addEventListener("click",()=>{ activeTag=t; document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.tag===t)); render(); });
+    w.appendChild(b);
+  });
+}
+
+/* ----------------------------- featured live showcase ----------------------------- */
+/* The hero centerpiece IS the product: the featured palette running a real layout.
+   Same component as the drawer preview, so the homepage shows exactly what you get. */
+let featIdx=0;
+function previewMarkup(){
+  const bars=[42,64,38,82,54,70,48].map((h,i)=>`<i style="height:${h}%;animation-delay:${(i*0.22).toFixed(2)}s"></i>`).join("");
+  return `<div class="pv-bar">
+      <div class="pv-brand"><svg class="ico ico-sm"><use href="#ic-droplet"/></svg> Lumen</div>
+      <div class="pv-nav"><span>Work</span><span>Pricing</span><span>About</span></div>
+      <span class="pv-ava"></span>
+    </div>
+    <h3 class="pv-h">Ship a palette, not a guess.</h3>
+    <p class="pv-sub">Every color has a job, so the whole interface just settles into place.</p>
+    <div class="pv-cta"><span class="pv-btn">Get started</span><span class="pv-ghost">Live demo</span></div>
+    <div class="pv-card">
+      <span class="pv-thumb"></span>
+      <div class="pv-meta"><div class="pv-t">Monthly revenue</div><div class="pv-s">+18% vs last month</div></div>
+      <div class="pv-spark">${bars}</div>
+    </div>
+    <div class="pv-tags"><span class="pv-tag a">Design</span><span class="pv-tag b">System</span></div>`;
+}
+function applyTheme(el,p){
+  const r=derive(p), set=(k,v)=>el.style.setProperty(k,v);
+  set("--p-base",r.base); set("--p-surface",r.surface); set("--p-ink",r.ink);
+  set("--p-accent",r.accent); set("--p-secondary",r.secondary); set("--p-muted",r.muted);
+  set("--p-border",r.border); set("--p-onacc",r.onAccent);
+  return r;
+}
+function setFeature(idx){
+  featIdx=idx; const p=PALETTES[idx];
+  $("#featStrip").innerHTML=p.colors.map((c,j)=>
+    `<div class="feat-band" style="background:${c}" data-hex="${c}"><span class="role mono">${ROLE_NAMES[j]}</span><span class="fhex mono">${c.toUpperCase()}</span></div>`).join("");
+  $("#featStrip").querySelectorAll(".feat-band").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); copyHex(b.dataset.hex); }));
+  $("#featName").textContent=p.name; $("#featTags").textContent=p.tags.join(" · ");
+  applyTheme($("#heroPreview"),p);
+  $("#showCap").textContent=p.name+" · running live";
+}
+function randIdx(not){ let n; do{ n=Math.floor(Math.random()*PALETTES.length); } while(n===not&&PALETTES.length>1); return n; }
+
+/* ----------------------------- drawer ----------------------------- */
+let current=0;
+function meter(label,ratio){
+  const v=ratio.toFixed(2); let cls="low",txt="Low";
+  if(ratio>=7){cls="aaa";txt="AAA";} else if(ratio>=4.5){cls="aa";txt="AA";} else if(ratio>=3){cls="aal";txt="Large";}
+  return `<div class="meter"><div class="mt"><span class="mv">${v}<span style="font-size:12px;color:var(--ink-faint)">:1</span></span><span class="badge ${cls}">${txt}</span></div><div class="ml">${label}</div></div>`;
+}
+function openDrawer(idx){
+  current=idx; const p=PALETTES[idx]; const r=derive(p);
+  $("#dName").textContent=p.name; $("#dTags").textContent=p.tags.join("  ·  ");
+  history.replaceState(null,"","#"+p.slug);
+
+  $("#dRamp").innerHTML=p.colors.map((c,j)=>
+    `<button style="background:${c}" data-hex="${c}"><span class="rr">${ROLE_NAMES[j]}</span><span class="rh mono">${c.toUpperCase()}</span></button>`).join("");
+  $("#dRamp").querySelectorAll("button").forEach(b=>b.onclick=()=>copyHex(b.dataset.hex));
+
+  const defs=[["Base",r.base,""],["Surface",r.surface,""],["Ink",r.ink,""],["Accent",r.accent,""],["Secondary",r.secondary,""],["Muted text",r.muted,"derived"]];
+  $("#dRoles").innerHTML=defs.map(([n,c,tag])=>
+    `<div class="role-c"><span class="sw" style="background:${c}" data-hex="${c}"></span><div><div class="rn">${n}</div><div class="rv mono">${c.toUpperCase()}${tag?`<span class="rtag">${tag}</span>`:""}</div></div></div>`).join("");
+  $("#dRoles").querySelectorAll(".sw").forEach(s=>s.onclick=()=>copyHex(s.dataset.hex));
+
+  applyTheme($("#dPreview"),p);
+
+  $("#dMeters").innerHTML=meter("Body text",contrast(r.ink,r.base))+meter("Accent button",contrast(r.onAccent,r.accent))+meter("Secondary",contrast(r.onSecondary,r.secondary));
+
+  $("#scrim").classList.add("open"); $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden","false");
+  const db=document.querySelector(".dbody"); if(db) db.scrollTop=0; document.body.style.overflow="hidden";
+}
+function closeDrawer(){
+  $("#scrim").classList.remove("open"); $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden","true");
+  document.body.style.overflow=""; history.replaceState(null,"",location.pathname+location.search);
+}
+
+/* ----------------------------- exports ----------------------------- */
+function exHex(){ const p=PALETTES[current]; const t=p.colors.map((c,i)=>`${c.toUpperCase()}  /* ${ROLE_NAMES[i]} */`).join("\n"); copyText(t).then(()=>toast("Copied 5 hex values")); }
+function exCss(){ const p=PALETTES[current],r=derive(p);
+  const css=`:root{\n  --base: ${r.base};\n  --surface: ${r.surface};\n  --ink: ${r.ink};\n  --muted: ${r.muted}; /* derived */\n  --accent: ${r.accent};\n  --on-accent: ${r.onAccent};\n  --secondary: ${r.secondary};\n  --border: ${r.border}; /* derived */\n}`;
+  copyText(css).then(()=>toast("Copied CSS variables")); }
+function exTw(){ const p=PALETTES[current],r=derive(p);
+  const tw=`// tailwind.config.js → theme.extend.colors\n"${p.slug}": {\n  base: "${r.base}",\n  surface: "${r.surface}",\n  ink: "${r.ink}",\n  muted: "${r.muted}",\n  accent: "${r.accent}",\n  "on-accent": "${r.onAccent}",\n  secondary: "${r.secondary}",\n  border: "${r.border}",\n},`;
+  copyText(tw).then(()=>toast("Copied Tailwind colors")); }
+function exJson(){ const p=PALETTES[current],r=derive(p);
+  const j=JSON.stringify({name:p.name,slug:p.slug,tags:p.tags,roles:{base:r.base,surface:r.surface,ink:r.ink,muted:r.muted,accent:r.accent,onAccent:r.onAccent,secondary:r.secondary,border:r.border}},null,2);
+  copyText(j).then(()=>toast("Copied JSON tokens")); }
+function exLink(){ const p=PALETTES[current]; const url=location.origin+location.pathname+"#"+p.slug;
+  copyText(url).then(()=>toast("Copied share link")); }
+function exSvg(){
+  const p=PALETTES[current]; const W=900,H=420,n=p.colors.length,cw=W/n;
+  const cols=p.colors.map((c,i)=>{ const tc=readable(c);
+    return `<rect x="${i*cw}" y="0" width="${cw}" height="320" fill="${c}"/>`+
+           `<text x="${i*cw+24}" y="300" font-family="monospace" font-size="20" fill="${tc}">${c.toUpperCase()}</text>`+
+           `<text x="${i*cw+24}" y="40" font-family="monospace" font-size="13" letter-spacing="1.5" fill="${tc}" opacity="0.7">${ROLE_NAMES[i].toUpperCase()}</text>`; }).join("");
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`+
+    `<rect width="${W}" height="${H}" fill="${p.base}"/>${cols}`+
+    `<text x="24" y="375" font-family="Georgia, serif" font-size="30" fill="${p.ink}">${p.name}</text>`+
+    `<text x="${W-24}" y="375" text-anchor="end" font-family="monospace" font-size="14" fill="${p.ink}" opacity="0.6">Accord · ${p.tags.join(" · ")}</text></svg>`;
+  const blob=new Blob([svg],{type:"image/svg+xml"}); const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=p.slug+".svg"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast("Downloaded "+p.slug+".svg");
+}
+
+/* ----------------------------- wire ----------------------------- */
+buildChips(); render();
+$("#heroPreview").innerHTML=previewMarkup();
+$("#dPreview").innerHTML=previewMarkup();
+$("#kcount").textContent="№ "+PALETTES.length+" schemes";
+const startHash=location.hash.replace("#","");
+const found=PALETTES.findIndex(p=>p.slug===startHash);
+setFeature(found>=0?found:0);
+if(found>=0) openDrawer(found);
+
+$("#search").addEventListener("input",e=>{query=e.target.value;render();});
+$("#scrim").addEventListener("click",closeDrawer);
+$("#dClose").addEventListener("click",closeDrawer);
+$("#openFeat").addEventListener("click",()=>openDrawer(featIdx));
+$("#feat").addEventListener("click",e=>{ if(!e.target.closest(".feat-band")&&!e.target.closest("button")) openDrawer(featIdx); });
+$("#shuffleHero").addEventListener("click",()=>setFeature(randIdx(featIdx)));
+$("#featShuffle").addEventListener("click",e=>{e.stopPropagation();setFeature(randIdx(featIdx));});
+$("#surprise").addEventListener("click",()=>{ const n=randIdx(-1); setFeature(n); openDrawer(n); });
+$("#featCss").addEventListener("click",e=>{e.stopPropagation();current=featIdx;exCss();});
+$("#exHex").addEventListener("click",exHex);
+$("#exCss").addEventListener("click",exCss);
+$("#exTw").addEventListener("click",exTw);
+$("#exJson").addEventListener("click",exJson);
+$("#exLink").addEventListener("click",exLink);
+$("#exSvg").addEventListener("click",exSvg);
+
+/* hero parallax — a gentle tilt on the live frame, like looking at a real screen */
+const hero=document.querySelector(".hero"), frame=document.querySelector(".show-frame");
+if(hero&&frame&&matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  hero.addEventListener("mousemove",e=>{ const r=hero.getBoundingClientRect(); const x=(e.clientX/r.width-.5), y=(e.clientY/r.height-.5); frame.style.transform=`rotateY(${(x*7).toFixed(2)}deg) rotateX(${(y*-6).toFixed(2)}deg)`; });
+  hero.addEventListener("mouseleave",()=>{ frame.style.transform="none"; });
+}
+/* keyboard */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") closeDrawer();
+  else if(e.key==="/"&&document.activeElement!==$("#search")){ e.preventDefault(); $("#search").focus(); }
+  else if((e.key==="s"||e.key==="S")&&!$("#drawer").classList.contains("open")&&document.activeElement!==$("#search")){ setFeature(randIdx(featIdx)); }
+});
+</script>
+</body>
+</html>
